@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>备忘录｜专属碎碎念</title>
+    <style>
+        *{margin: 0;padding: 0;box-sizing: border-box;font-family: "方正幼圆",sans-serif;}
+        body{background: #f3e9ee;background-image: url('备忘录背景.jpg');background-size: cover;padding:30px;}
+        .back-btn{position: fixed;top:20px;left:20px;padding:8px 16px;background:#d89cb3;color:#fff;border-radius:20px;text-decoration:none;}
+        .add-btn{position:fixed;top:20px;right:20px;background:#b86b88;color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;}
+        .note-box{max-width:800px;margin:60px auto;background:rgba(255,255,255,0.82);border-radius:20px;padding:40px;}
+        .title{color:#b86b88;text-align:center;margin-bottom:30px;}
+        .note-item{border-left:3px solid #d89cb3;padding:15px 20px;margin:18px 0;background:#fff8fa;border-radius:0 10px 10px 0;position:relative;}
+        .note-time{font-size:12px;color:#b8889c;margin-bottom:6px;outline:none;}
+        .note-text{outline:none;line-height:1.6;color:#444;}
+        .del-btn{position:absolute;right:10px;top:10px;border:none;background:#ee99aa;color:#fff;border-radius:12px;padding:2px 8px;font-size:12px;cursor:pointer;}
+    </style>
+</head>
+<body>
+<a href="index.html" class="back-btn">← 返回首页</a>
+<button class="add-btn" onclick="addNote()">+ 新增备忘录</button>
+<div class="note-box">
+    <h2 class="title">碎碎念中</h2>
+    <div id="noteList"></div>
+</div>
+<script>
+    // 备忘录本地增删改全套存档
+    let noteData = JSON.parse(localStorage.getItem("noteList")) || [
+        {time:"2026.6.17",text:"秘密小窝今日成立"},
+        {time:"废话不断累积中",text:"其实就是想老公罢了"}
+    ];
+    // 渲染列表
+    function renderNote(){
+        let wrap = document.getElementById("noteList");
+        wrap.innerHTML = "";
+        noteData.forEach((item,index)=>{
+            let dom = document.createElement("div");
+            dom.className = "note-item";
+            dom.innerHTML = `
+                    <div class="note-time" contenteditable="true" oninput="saveNote(${index})">${item.time}</div>
+                    <p class="note-text" contenteditable="true" oninput="saveNote(${index})">${item.text}</p>
+                    <button class="del-btn" onclick="delNote(${index})">删除</button>
+                `;
+            wrap.appendChild(dom);
+        })
+    }
+    // 保存数据
+    function saveNote(idx){
+        let allTime = document.querySelectorAll(".note-time");
+        let allText = document.querySelectorAll(".note-text");
+        noteData[idx].time = allTime[idx].innerText;
+        noteData[idx].text = allText[idx].innerText;
+        localStorage.setItem("noteList",JSON.stringify(noteData));
+    }
+    // 新增
+    function addNote(){
+        let now = new Date();
+        let timeStr = `${now.getFullYear()}.${now.getMonth()+1}.${now.getDate()}｜新心动记录`;
+        noteData.push({time:timeStr,text:"在这里写下今日心动碎碎念..."});
+        localStorage.setItem("noteList",JSON.stringify(noteData));
+        renderNote();
+    }
+    // 删除
+    function delNote(idx){
+        noteData.splice(idx,1);
+        localStorage.setItem("noteList",JSON.stringify(noteData));
+        renderNote();
+    }
+    window.onload = renderNote;
+</script>
+</body>
+</html>

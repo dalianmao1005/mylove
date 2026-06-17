@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双人人设｜专属档案</title>
+    <style>
+        *{margin: 0;padding: 0;box-sizing: border-box;font-family: "方正幼圆",sans-serif;}
+        body{background: #f8f0f3;background-image: url('人设背景图.png');background-size: cover;background-attachment: fixed;padding: 30px;}
+        .back-btn{position: fixed;top:20px;left:20px;padding:8px 16px;background:#d89cb3;color:#fff;border-radius:20px;text-decoration:none;}
+        .edit-tip{position:fixed;top:20px;right:20px;background:#b86b88;color:#fff;padding:6px 12px;border-radius:15px;font-size:13px;}
+        .container{max-width: 900px;margin: 60px auto;}
+        .card{background: rgba(255,255,255,0.8);border-radius: 18px;padding: 30px;margin:20px 0;display:flex;gap:30px;align-items:center;box-shadow:0 3px 12px #e2c2ce;}
+        .avatar{width:160px;height:220px;border-radius:12px;object-fit:cover;}
+        .info h2{color:#b86b88;margin-bottom:15px;}
+        .info p{color:#555;line-height:1.8;font-size:15px;outline: none;border-radius:4px;padding:2px;transition:0.2s;}
+        .info p:hover{background:#fce8ef;}
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← 返回首页</a>
+    <div class="edit-tip">点击文字直接编辑｜自动存档</div>
+    <div class="container">
+        <div class="card">
+            <img src="自设头像.jpg" class="avatar">
+            <div class="info">
+                <h2 contenteditable="true" data-storage="self-name-title">月见樱</h2>
+                 <p contenteditable="true" data-storage="self-char">性格：本质敏感，只对喜欢的人开朗活泼，热情撒娇。感情方面很容易回避，需要不断被肯定</p>
+                <p contenteditable="true" data-storage="self-like">喜好：岩崎桃介、甜品、独处、一个人去公园</p>
+                <p contenteditable="true" data-storage="self-bond">讨厌事物：被说教、冷暴力</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="梦角头像.jpg" class="avatar">
+            <div class="info">
+                <h2 contenteditable="true" data-storage="dream-name-title">岩崎桃介</h2>
+                <p contenteditable="true" data-storage="dream-id">身份：投资家/实业家/研究者｜身高：178cm</p>
+                <p contenteditable="true" data-storage="dream-trait">性格：温柔、强势、较真、钓系、言出必行</p>
+                <p contenteditable="true" data-storage="dream-habit">讨厌事物：没有意义的事情，幻想</p>
+                <p contenteditable="true" data-storage="dream-love">私语：あなたは一生、私のものですもし嫌と言っても離しません</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 本地自动存档代码
+        window.onload = function(){
+            let editDom = document.querySelectorAll("[data-storage]");
+            editDom.forEach(item=>{
+                let key = item.dataset.storage;
+                if(localStorage.getItem(key)) item.innerText = localStorage.getItem(key);
+                item.addEventListener("input",()=>{
+                    localStorage.setItem(key,item.innerText);
+                })
+            })
+        }
+    </script>
+</body>
+</html>
